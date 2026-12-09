@@ -11,26 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-    Schema::create('product_variants', function (Blueprint $table) {
-
-    $table->id();
-
-    $table->foreignId('product_id')->constrained('products');
-
-    $table->string('sku')->unique();
-    
-    $table->string('color');
-    
-    $table->string('storage');
-
-    $table->decimal('price', 10, 2);
-
-    $table->unsignedInteger('stock')->default(0);
-
-    $table->unique(['product_id','id','color','storage']);
-
-    $table->timestamps();
-});}
+        Schema::create('product_variants', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('product_id')->constrained('products');
+            $table->string('sku')->unique();
+            $table->string('color');
+            $table->string('storage');
+            $table->decimal('price', 10, 2);
+            $table->unsignedInteger('stock')->default(0);
+            $table->unique(['product_id','color','storage']);
+            $table->timestamps();
+        }); 
+    }
 
    
     public function down(): void
