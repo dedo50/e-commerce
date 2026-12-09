@@ -31,7 +31,7 @@ public function register(Request $request)
         'email' => 'required|email',
         'password' => 'required|string',
         ]);
-        $user = user::where('email', $validated['email'])->first();
+        $user = User::where('email', $validated['email'])->first();
         if (! $user ||! Hash::check($validated['password'], $user->password)){
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
