@@ -55,10 +55,15 @@
                 password: password
             })
         })
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById('message').textContent =
-                data.message ;
+            .then(response => {
+            if (response.ok) {
+                window.location.href = '/dashboard';
+                return;
+            }
+
+            return response.json().then(data => {
+                document.getElementById('message').textContent = data.message;
+            });
         });
     });
 </script>
